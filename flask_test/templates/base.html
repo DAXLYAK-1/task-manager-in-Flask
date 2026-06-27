@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+ <head>
+     <meta charset="utf=8">
+         <title>{{ title }}</title>
+     <link type = 'text/css' href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+ </head>
+ {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+<!-- <!ШАПКА>-->
+    <body>
+    {% block main %}
+
+    {% endblock %}
+    </body>
+</html>

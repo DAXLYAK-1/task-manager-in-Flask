@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block main %}
+<div id="form">
+<form action="/main" method="post">
+  <p><label>Имя персонажа: </label> <input type="text" name="username" value="" required /></p>
+  <p><label>Пол: </label> <input type="text" name="username" value="" required /></p>
+  <p><label>Сила(0-100): </label> <input type="text" name="strong" value="" required /></p>
+  <p><label>Интеллект(0-100): </label> <input type="text" name="intelligence" value="" required /></p>
+  <p><label>Доброта(0-100): </label> <input type="text" name="kindness" value="" required /></p>
+  <input type="submit" value="Создать персонажа" />
+</form>
+</div>
+{% endblock %}

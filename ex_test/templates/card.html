@@ -1,0 +1,35 @@
+{% include 'standart_header.html' %}
+<!--Название блок 1!-->
+<div id="name">
+<h1>{{ sells[0]['product'] }}</h1>
+    <p><i>Артикул:67676767</i></p>
+    <p>Оценок:2011</p>
+</div>
+<!-- Картинка блок 2!-->
+<div>
+        <img src="img/bag.png">
+</div>
+<!--Описание блок 3!-->
+<div>
+    <details class="description">
+        <summary style="font-size: 24px;">Описание товара:</summary>
+        <p style="font-size: 24px;">Вместительность: 50 литров</p>
+        <p style="font-size: 24px;">Вес: 5 кг</p>
+        <p style="font-size: 24px;">Есть дополнительные карманы</p>
+        <p style="font-size: 24px;">Влагоустойчивый</p>
+        <p style="font-size: 24px;">Помогает забыть Дашу: да</p>
+    </details>
+</div>
+<!--Покупка блок 4!-->
+    <h2><b>{{sells[0]['price']}}</b></h2>
+<h3><i>Статус: {{sells[0]['availability']}}</i></h3>
+{% if sells[0]['availability'] == 'yes' %}
+<button style="color:#00FF00">
+    купить
+</button>
+{% else %}
+<button style="color:#808080">
+    купить
+</button>
+{% endif %}
+{% include 'standart_footer.html' %}

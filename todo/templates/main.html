@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block main %}
+<h1>Список задач:</h1>
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <ul class="flashes">
+        {% for msg in messages %}
+            <li style="color: green;">{{ msg }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
+<table border="3">
+    <tr>
+        <th>ID</th>
+        <th>Задача</th>
+        <th>Дата создания</th>
+        <th>Дедлайн</th>
+    </tr>
+    {% for task in tasks %}
+    <tr>
+        <td>{{ task[0] }}</td>
+        <td>{{ task[1] }}</td>
+        <td>{{ task[2] }}</td>
+        <td>{{ task[3] }}</td>
+ <td>
+    {% if task[4] == -1 %}
+        <span>✅</span>
+    {% else %}
+        <form method="POST" action="{{ url_for('mark_done', task_id=task[0]) }}">
+            <button class="btn-animate" type="submit">
+                ❌
+            </button>
+        </form>
+    {% endif %}
+</td>
+        <td>
+            <form method="POST" action="{{ url_for('remove', task_id=task[0]) }}">
+                <button class="btn-animate" type="submit" id="trash">
+                    🗑️
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="3">Нет задач, добавь. ;)</td>
+        <td>Быстрее.</td>
+    </tr>
+    {% endfor %}
+</table>
+<div>
+    <button class="btn-animate"><a href="{{ url_for('add_task') }}">Добавить задачу</a></button>
+</div>
+{% endblock %}

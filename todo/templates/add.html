@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block main %}
+<h1>Меню добавления задач.</h1>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <ul class="flashes">
+        {% for msg in messages %}
+            <li style="color: red;">{{ msg }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
+<form method="post" action="{{ url_for('add_task') }}">
+    <p>
+        <label>Задача</label>
+        <input type="text" name="text" required />
+    </p>
+    <p>
+        <label>Дата создания</label>
+        <input type="date" name="date" />
+    </p>
+    <p>
+        <label>Дедлайн</label>
+        <input type="date" name="date_end">
+    </p>
+    <input type="submit" value="Создать">
+</form>
+{% endblock %}

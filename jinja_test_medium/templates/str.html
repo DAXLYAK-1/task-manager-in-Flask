@@ -1,0 +1,21 @@
+{% include 'header.html' %}
+<h1>Имя: {{ profile['name'] }}. Позывной: {{ profile['nickname'] }}</h1>
+<div>
+    <p>Краткая биография: </p>
+    <p>{{ profile['bio'] }}</p>
+</div>
+
+<ul>
+{% for i in profile['skills'] %}
+    <li>{{ i }}</li>
+{% endfor %}
+</ul>
+
+<!--<img src="">-->
+
+{% if is_authenticated %}
+    <button style="background-color: green;">Редактировать</button>
+{% else %}
+    <button style="background-color: red;">Войти</button>
+{% endif %}
+{% include 'footer.html' %}

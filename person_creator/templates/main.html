@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block main %}
+<h1>Страница персонажа: {{name}}</h1>
+<div>
+    {% if strong <= 100 and strong >= 0 %}
+    <p>Сила: {{ strong }}</p>
+    {% else %}
+    <p>Сила: неверно задано</p>
+    {% endif %}
+
+    {% if intelligence <= 100 and intelligence >= 0 %}
+    <p>Интеллект: {{ intelligence }}</p>
+    {% else %}
+    <p>Интеллект: неверно задано</p>
+    {% endif %}
+
+    {% if  kindness <= 100 and  kindness  >= 0 %}
+    <p>Доброта: {{ kindness }}</p>
+    {% else %}
+    <p>Доброта: неверно задано</p>
+    {% endif %}
+</div>
+
+
+<img href="заглушка">
+{% endblock %}
